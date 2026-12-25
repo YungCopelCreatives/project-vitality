@@ -77,7 +77,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </button>
       </aside>
 
-      <main className={cn("mx-auto w-full max-w-[1180px] flex-1 px-5 pt-safe lg:px-10 lg:py-10", !immersive && "pb-32 lg:pb-10")}>{children}</main>
+      <main className={cn("mx-auto w-full max-w-[1180px] flex-1 px-5 pt-[env(safe-area-inset-top)] lg:px-10 lg:py-10", !immersive && "pb-32 lg:pb-10")}>{children}</main>
 
       {/* Mobile bottom nav */}
       {!immersive && (
