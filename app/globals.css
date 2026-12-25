@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #090a0d;
+  --color-bg-2: #111317;
+  --color-card: #191b20;
+  --color-elevated: #202329;
+  --color-blue: #3975ff;
+  --color-blue-hi: #548bff;
+  --color-ink: #ffffff;
+  --color-ink-2: #a1a5af;
+  --color-ink-3: #696e79;
+  --color-line: rgba(255, 255, 255, 0.09);
+  --color-success: #38c98a;
+  --color-warning: #f3b94f;
+  --color-danger: #f16d78;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --radius-card: 26px;
+  --radius-xl2: 22px;
+
+  --animate-fade-up: fade-up 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-sheet: sheet-up 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-shimmer: shimmer 1.4s linear infinite;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes sheet-up {
+    from { transform: translateY(100%); }
+    to { transform: none; }
+  }
+  @keyframes shimmer {
+    from { background-position: -200% 0; }
+    to { background-position: 200% 0; }
+  }
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  min-height: 100dvh;
+  font-feature-settings: "cv11", "ss01";
+}
+
+::selection {
+  background: rgba(57, 117, 255, 0.4);
+}
+
+/* Glass surface used by pills, nav and overlays */
+.glass {
+  background: rgba(25, 27, 32, 0.55);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--color-line);
+}
+
+.card {
+  background: var(--color-card);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+}
+
+.card-elevated {
+  background: linear-gradient(180deg, #23262d 0%, #1c1e23 100%);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #191b20 0%, #23262d 50%, #191b20 100%);
+  background-size: 200% 100%;
+  animation: var(--animate-shimmer);
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+input[type="range"] {
+  accent-color: var(--color-blue);
+}
+
+input[type="number"]::-webkit-inner-spin-button {
+  opacity: 0.4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  aside, nav, .print\:hidden, button { display: none !important; }
+  body { background: #fff; color: #000; }
+  .card, .card-elevated { background: #fff !important; border-color: #ddd !important; color: #000; }
+  main { padding: 0 !important; }
+}
+
+/* Grid and flex children shouldn't force their track wider than the screen */
+.grid > * {
+  min-width: 0;
+}
