@@ -74,7 +74,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           ))}
         </nav>
         {!collapsed && mode === "device" && (
-          <p className="mx-2 mb-3 rounded-2xl border border-line p-3 text-xs leading-relaxed text-ink-3">Device mode: your data is stored only in this browser.</p>
+          <p className="mx-2 mb-3 rounded-2xl border border-line p-3 text-xs leading-relaxed text-ink-3">Device mode: your data is stored only on this device.</p>
         )}
         <button onClick={() => setCollapsed(!collapsed)} className="flex h-11 items-center justify-center gap-2 rounded-2xl text-sm text-ink-3 hover:bg-white/5 hover:text-ink" aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}>
           <ChevronsLeft size={18} className={cn("transition", collapsed && "rotate-180")} />

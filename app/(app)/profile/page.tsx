@@ -21,7 +21,7 @@ export default function Profile() {
         <span className="grid size-24 place-items-center rounded-full bg-gradient-to-br from-blue to-[#1d3fa0] text-4xl font-semibold ring-4 ring-white/10">{(profile.first_name || "V")[0].toUpperCase()}</span>
         <div className="mt-4 lg:ml-6 lg:mt-0">
           <h2 className="text-2xl font-semibold">{profile.first_name || "You"}</h2>
-          <p className="text-[14px] text-ink-3">{mode === "cloud" ? email : "Device mode: data stays in this browser"}</p>
+          <p className="text-[14px] text-ink-3">{mode === "cloud" ? email : "Device mode: data stays on this device"}</p>
           <p className="mt-1 text-[14px] text-ink-2">{goals.primary_goal} · {goals.secondary_goal}</p>
         </div>
         <div className="mt-5 grid w-full grid-cols-4 gap-2 lg:ml-auto lg:mt-0 lg:w-auto">

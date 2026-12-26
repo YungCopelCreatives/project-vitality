@@ -17,7 +17,12 @@ interface AuthState {
 const Ctx = createContext<AuthState>({ mode: "device", email: null, signOut: async () => {} });
 export const useAuth = () => useContext(Ctx);
 
+// Public pages (privacy policy, terms) must open without an account or onboarding,
+// because app store reviewers and visitors read them from a link.
+const PUBLIC_PATHS = ["/privacy-policy", "/terms"];
+
 export function AuthGate({ children }: { children: ReactNode }) {
+  const isPublic = PUBLIC_PATHS.includes((usePathname() ?? "").replace(/\/$/, ""));
   const [ready, setReady] = useState(!supabaseConfigured);
   const [email, setEmail] = useState<string | null>(null);
   const [signedIn, setSignedIn] = useState(!supabaseConfigured);
@@ -43,6 +48,7 @@ export function AuthGate({ children }: { children: ReactNode }) {
     resetCache();
   };
 
+  if (isPublic) return <>{children}</>;
   if (!ready) return <Splash />;
   if (!signedIn) return <AuthScreen />;
   return (

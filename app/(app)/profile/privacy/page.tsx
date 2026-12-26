@@ -36,7 +36,7 @@ export default function Privacy() {
   };
 
   const deleteAll = async () => {
-    if (!(await confirm({ title: mode === "cloud" ? "Delete your account?" : "Erase all data?", body: mode === "cloud" ? "Your account, every record and every photo will be permanently deleted. This can't be undone. Consider exporting first." : "Everything stored in this browser will be erased. This can't be undone.", confirm: "Delete everything", danger: true }))) return;
+    if (!(await confirm({ title: mode === "cloud" ? "Delete your account?" : "Erase all data?", body: mode === "cloud" ? "Your account, every record and every photo will be permanently deleted. This can't be undone. Consider exporting first." : "Everything stored on this device will be erased. This can't be undone.", confirm: "Delete everything", danger: true }))) return;
     try {
       await wipeEverything();
       Object.keys(localStorage).filter((k) => k.startsWith("vitality")).forEach((k) => localStorage.removeItem(k));
@@ -53,7 +53,7 @@ export default function Privacy() {
       <PageHeader title="Privacy" sub="Designed with South Africa's POPIA in mind." />
 
       <Notice icon={ShieldCheck}>
-        {mode === "cloud" ? "Your data sits in a database protected by row-level security, so only your signed-in account can read it. Photos are in private storage and opened with short-lived links." : "You're in device mode: everything is stored in this browser only and is never uploaded."} No advertising, no trackers, no selling of data.
+        {mode === "cloud" ? "Your data sits in a database protected by row-level security, so only your signed-in account can read it. Photos are in private storage and opened with short-lived links." : "You're in device mode: everything is stored on this device only and is never uploaded."} No advertising, no trackers, no selling of data.
       </Notice>
 
       <SectionHeading title="Men's Performance" />
@@ -98,10 +98,14 @@ export default function Privacy() {
       <section id="delete">
         <SectionHeading title={mode === "cloud" ? "Account deletion" : "Erase data"} />
         <Card className="space-y-3">
-          <p className="text-[14px] text-ink-2">Permanently removes {mode === "cloud" ? "your account, all records and all photos from the server" : "everything stored in this browser"}.</p>
+          <p className="text-[14px] text-ink-2">Permanently removes {mode === "cloud" ? "your account, all records and all photos from the server" : "everything stored on this device"}.</p>
           <Button variant="danger" icon={Trash2} onClick={deleteAll}>{mode === "cloud" ? "Delete my account" : "Erase all data"}</Button>
         </Card>
       </section>
+
+      <p className="text-center text-sm text-ink-3">
+        <Link href="/privacy-policy" className="hover:text-ink">Privacy policy</Link> · <Link href="/terms" className="hover:text-ink">Terms of use</Link>
+      </p>
     </div>
   );
 }
