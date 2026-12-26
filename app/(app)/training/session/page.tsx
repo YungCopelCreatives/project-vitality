@@ -1,5 +1,6 @@
 "use client";
 
+import { tapFeedback } from "@/lib/native";
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Check, ChevronDown, Info, Pause, Play, Square, Timer, X } from "lucide-react";
@@ -224,6 +225,7 @@ function ExerciseBlock({ session, planned, open, onToggle, allSets, sessions, my
     const r = Number(v.r);
     if (!(r > 0 && r <= 300) || w < 0 || w > 500) return;
     await insertRow("workout_sets", { session_id: session.id, exercise_id: ex.id, set_index: i, weight_kg: w, reps: r, completed: true, rpe: null, date: session.date });
+    void tapFeedback();
     onSetDone(i < planned.sets - 1 ? planned.rest_s : 0);
   };
 

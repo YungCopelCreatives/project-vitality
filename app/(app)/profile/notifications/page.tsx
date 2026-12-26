@@ -7,14 +7,28 @@ import { usePreferences } from "@/lib/hooks";
 import { REMINDERS } from "@/lib/reminders";
 import { Button, Card, Input, Notice, PageHeader, Toggle } from "@/components/ui/primitives";
 import { useToast } from "@/components/ui/sheet";
+import { isNative, notificationPermission, requestNotificationPermission } from "@/lib/native";
 
 export default function Notifications() {
   const { prefs, save } = usePreferences();
   const toast = useToast();
   const [perm, setPerm] = useState<NotificationPermission | "unsupported">("default");
-  useEffect(() => setPerm(typeof Notification === "undefined" ? "unsupported" : Notification.permission), []);
+  const native = isNative();
+  useEffect(() => {
+    if (native) void notificationPermission().then(setPerm);
+    else setPerm(typeof Notification === "undefined" ? "unsupported" : Notification.permission);
+  }, [native]);
 
   const ask = async () => {
+    if (native) {
+      const p = await requestNotificationPermission();
+      setPerm(p);
+      if (p === "granted") {
+        toast("Notifications allowed");
+        void import("@/lib/native").then((n) => n.scheduleNativeReminders(prefs));
+      }
+      return;
+    }
     if (typeof Notification === "undefined") return;
     const p = await Notification.requestPermission();
     setPerm(p);
@@ -41,7 +55,11 @@ export default function Notifications() {
       </Card>
       <div className="mt-4 space-y-3">
         <Notice>Reminder text is always generic. Nothing about sexual health ever appears in a notification or on your lock screen.</Notice>
-        <Notice>To keep costs at zero there&apos;s no push server, so reminders fire while Vitality is open or running in the background. If you need reminders when the app is fully closed, set an alarm on your phone.</Notice>
+        {native ? (
+          <Notice>Reminders are scheduled on your phone, so they arrive even when Vitality is closed.</Notice>
+        ) : (
+          <Notice>To keep costs at zero there&apos;s no push server, so reminders fire while Vitality is open or running in the background. If you need reminders when the app is fully closed, set an alarm on your phone.</Notice>
+        )}
       </div>
     </div>
   );

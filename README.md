@@ -42,6 +42,21 @@ With no environment variables the app runs in **device mode**: no account, and e
 2. Add the two environment variables above (or none, for device mode).
 3. Deploy. The app is installable: Share → Add to Home Screen on iPhone, or Install app on Android/Chrome.
 
+## iPhone and Android apps (Capacitor)
+
+The same code ships as store apps. `npm run build:native` makes a static bundle in `out/`, and Capacitor wraps it in `ios/` and `android/`. Inside the app: reminders are native local notifications (they arrive when the app is closed, generic text only), device-mode data is mirrored to native storage, and logging a set gives haptic feedback.
+
+```bash
+npm run cap:sync          # build the bundle and copy it into ios/ and android/ (needs Node 24+)
+npx cap open android      # Android Studio
+npx cap open ios          # Xcode (Mac only)
+```
+
+- GitHub Actions builds a debug APK on every push to `main` (`.github/workflows/android.yml`). Set the two Supabase values as repository *variables* to build a cloud-mode app.
+- `appId` in `capacitor.config.ts` is a placeholder (`com.opensuccess.vitality`). It becomes permanent at the first store upload, so set the real one when the app is named.
+- Store accounts: Apple Developer Program (US$99/year), Google Play (US$25 once). iOS builds need Xcode on a Mac or a cloud Mac build service.
+- Before submission: privacy policy URL, App Store privacy labels / Play data-safety form (health and fitness data, not used for tracking or advertising), age rating (expect 17+ because of the sexual-health section), screenshots.
+
 ## Project layout
 
 ```

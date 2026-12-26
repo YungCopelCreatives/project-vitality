@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { usePreferences } from "@/lib/hooks";
 import { startReminderLoop } from "@/lib/reminders";
+import { isNative, scheduleNativeReminders } from "@/lib/native";
 import { BarChart3, BedDouble, BookOpen, ChevronsLeft, Dumbbell, HeartPulse, House, Ruler, Salad, UserRound } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/util";
@@ -38,7 +39,11 @@ export function AppShell({ children }: { children: ReactNode }) {
   const { prefs } = usePreferences();
   const prefsRef = useRef(prefs);
   prefsRef.current = prefs;
-  useEffect(() => startReminderLoop(() => (prefsRef.current.id ? prefsRef.current : null)), []);
+  useEffect(() => (isNative() ? undefined : startReminderLoop(() => (prefsRef.current.id ? prefsRef.current : null))), []);
+  const reminderKey = JSON.stringify([prefsRef.current.id, prefsRef.current.notifications, prefsRef.current.reminder_times]);
+  useEffect(() => {
+    if (isNative() && prefsRef.current.id) void scheduleNativeReminders(prefsRef.current);
+  }, [reminderKey]);
 
   return (
     <div className="min-h-dvh lg:flex">
