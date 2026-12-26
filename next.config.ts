@@ -7,12 +7,17 @@ const securityHeaders = [
   { key: "Permissions-Policy", value: "camera=(self), microphone=(), geolocation=()" },
 ];
 
-const nextConfig: NextConfig = {
-  poweredByHeader: false,
-  images: { formats: ["image/avif", "image/webp"] },
-  async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
-  },
-};
+// BUILD_TARGET=native builds a static bundle (out/) for the iOS/Android app shell.
+const native = process.env.BUILD_TARGET === "native";
+
+const nextConfig: NextConfig = native
+  ? { output: "export", images: { unoptimized: true }, trailingSlash: true }
+  : {
+      poweredByHeader: false,
+      images: { formats: ["image/avif", "image/webp"] },
+      async headers() {
+        return [{ source: "/:path*", headers: securityHeaders }];
+      },
+    };
 
 export default nextConfig;
