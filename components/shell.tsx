@@ -86,7 +86,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       {/* Mobile bottom nav */}
       {!immersive && (
-        <nav aria-label="Main" className="glass pb-safe fixed inset-x-0 bottom-0 z-50 border-x-0 border-b-0 bg-[#0d0e11]/80 lg:hidden">
+        <nav aria-label="Main" className="glass pb-safe fixed inset-x-0 bottom-0 z-50 border-x-0 border-b-0 bg-[#0d0e11] lg:hidden">
           <ul className="mx-auto flex max-w-lg justify-around px-2 pt-2">
             {PRIMARY.map((it) => {
               const on = isActive(path, it.href);

@@ -166,7 +166,7 @@ function Session() {
       </div>
 
       {rest && (
-        <div className="glass fixed inset-x-4 bottom-6 z-50 mx-auto flex max-w-md items-center gap-4 rounded-[24px] p-4 lg:bottom-8">
+        <div className="glass fixed inset-x-4 bottom-6 z-50 bg-[#16181c]/95 mx-auto flex max-w-md items-center gap-4 rounded-[24px] p-4 lg:bottom-8">
           <Timer className="text-blue-hi" />
           <div className="flex-1">
             <p className="text-[13px] text-ink-2">Rest</p>
@@ -259,7 +259,7 @@ function ExerciseBlock({ session, planned, open, onToggle, allSets, sessions, my
               <div key={i} className="mb-2 grid grid-cols-[32px_1fr_1fr_48px] items-center gap-2">
                 <span className="num text-center text-ink-2">{i + 1}</span>
                 {cardio ? <span /> : (
-                  <input type="number" inputMode="decimal" step="0.5" value={v.w} onChange={(e) => (v.saved ? updateSaved(i, "w", e.target.value) : setDraft((d) => ({ ...d, [i]: { ...v, ...d[i], w: e.target.value } })))} placeholder={timed ? "BW" : "0"} aria-label={`Set ${i + 1} weight`} className="num h-11 rounded-xl border border-line bg-bg-2 px-3 text-center" />
+                  <input type="number" inputMode="decimal" step="0.5" value={v.w} onChange={(e) => (v.saved ? updateSaved(i, "w", e.target.value) : setDraft((d) => ({ ...d, [i]: { ...v, ...d[i], w: e.target.value } })))} placeholder={timed ? "BW" : "kg"} aria-label={`Set ${i + 1} weight`} className="num h-11 rounded-xl border border-line bg-bg-2 px-3 text-center" />
                 )}
                 <input type="number" inputMode="numeric" value={v.r} onChange={(e) => (v.saved ? updateSaved(i, "r", e.target.value) : setDraft((d) => ({ ...d, [i]: { ...v, ...d[i], r: e.target.value } })))} aria-label={`Set ${i + 1} reps`} className="num h-11 rounded-xl border border-line bg-bg-2 px-3 text-center" />
                 <button onClick={() => tick(i)} aria-label={v.saved ? `Undo set ${i + 1}` : `Complete set ${i + 1}`} aria-pressed={!!v.saved} className={cn("grid size-11 place-items-center rounded-xl border transition", v.saved ? "border-transparent bg-blue text-white" : "border-line text-ink-3 hover:text-ink")}>

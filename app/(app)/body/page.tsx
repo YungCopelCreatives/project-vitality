@@ -38,7 +38,7 @@ export default function BodyPage() {
 
   return (
     <div className="pt-6 lg:pt-0">
-      <PageHeader title="Body" sub="Recomposition, not just weight loss." right={<><Button size="sm" icon={Scale} onClick={() => setSheet("w")}>Weight</Button><Button size="sm" variant="secondary" icon={Ruler} onClick={() => setSheet("m")}>Measure</Button></>} />
+      <PageHeader stack title="Body" sub="Recomposition, not just weight loss." right={<><Button size="sm" icon={Scale} onClick={() => setSheet("w")}>Weight</Button><Button size="sm" variant="secondary" icon={Ruler} onClick={() => setSheet("m")}>Measure</Button></>} />
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Card className="p-4"><Metric value={fmt(b.current)} unit="kg" label="Latest weigh-in" size="md" /></Card>

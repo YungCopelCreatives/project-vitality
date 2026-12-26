@@ -108,10 +108,10 @@ export default function Home() {
             </h1>
             <p className="mt-3 max-w-[15rem] text-[13px] text-ink-2">{motivation}</p>
             <div className="mt-auto flex flex-col items-start gap-3 pt-8">
-              <GlassPill icon={Flame} label="kcal today" value={day.kcal ? fmt(day.kcal, 0) : undefined} />
+              <GlassPill icon={Flame} label="kcal today" value={fmt(day.kcal ?? 0, 0)} />
               <GlassPill icon={HeartPulse} label="resting bpm" value={day.restingHr ? String(day.restingHr) : undefined} className="ml-8" />
               <GlassPill icon={Footprints} label="steps" value={day.steps ? day.steps.toLocaleString("en-ZA") : undefined} />
-              <GlassPill icon={Activity} label="active min" value={day.activeMin ? String(day.activeMin) : undefined} className="ml-8" />
+              <GlassPill icon={Activity} label="active min" value={String(day.activeMin ?? 0)} className="ml-8" />
             </div>
           </div>
         </section>

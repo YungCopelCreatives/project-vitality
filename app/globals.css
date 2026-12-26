@@ -60,11 +60,14 @@ body {
 }
 
 /* Glass surface used by pills, nav and overlays */
-.glass {
-  background: rgba(25, 27, 32, 0.55);
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-  border: 1px solid var(--color-line);
+/* In a layer so utilities such as bg-… can override it. */
+@layer components {
+  .glass {
+    background: rgba(25, 27, 32, 0.55);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid var(--color-line);
+  }
 }
 
 .card {

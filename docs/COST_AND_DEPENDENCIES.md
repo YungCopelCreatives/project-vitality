@@ -40,5 +40,5 @@ Prices and limits were checked in December 2026. Free tiers change and are never
 ## Photo credits (Unsplash Licence)
 
 - Home hero: photo by mehdi pezhvak (`photo-1754475096386-b7a2a45a91fb`)
-- Exercise hero: photo by Karwin Luo (`photo-1797760554397-445a8e304d08`)
+- Exercise hero: photo by Steven Erixon (`photo-1528720208104-3d9bd03cc9d4`)
 - Meals: Olga Petnyunene, Ani Augustine, Valentin, Christina Rumpf, micheile henderson

@@ -46,8 +46,8 @@ export default function Training() {
   return (
     <div className="-mx-5 lg:mx-0">
       {/* Hero photo */}
-      <section className="relative h-[46dvh] min-h-[340px] overflow-hidden rounded-b-[36px] lg:h-[420px] lg:rounded-[32px]">
-        <Image src="/img/exercise-hero.webp" alt="" fill priority sizes="(min-width:1024px) 1100px, 100vw" className="object-cover object-[50%_35%]" />
+      <section className="relative h-[40dvh] min-h-[300px] overflow-hidden rounded-b-[36px] lg:h-[420px] lg:rounded-[32px]">
+        <Image src="/img/exercise-run.webp" alt="" fill priority sizes="(min-width:1024px) 1100px, 100vw" className="object-cover object-[50%_55%]" />
         <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/10 to-bg" />
         <div className="pt-safe relative flex items-center justify-between px-5 pt-5 lg:px-6">
           <IconButton icon={ArrowLeft} label="Back to home" href="/" />
@@ -72,11 +72,11 @@ export default function Training() {
                   </div>
                   <p className="num text-[28px] font-medium">{live ? fmtDuration(sessionDurationMs(live, now, pausedAt)) : `~${shown.estimated_minutes} min`}</p>
                 </div>
-                <div className="my-6 flex justify-center">
-                  <Ring value={live ? liveSets.length : 0} max={live ? liveTotal : totalSets} outer={live ? liveSets.length / Math.max(1, liveTotal) : 0} size={230} label="Workout progress">
+                <div className="my-5 flex justify-center [&_svg]:max-w-full">
+                  <Ring value={live ? liveSets.length : 0} max={live ? liveTotal : totalSets} outer={live ? liveSets.length / Math.max(1, liveTotal) : 0} size={196} label="Workout progress">
                     <div className="flex flex-col items-center">
                       <span className="mb-1.5 grid size-14 place-items-center rounded-full bg-blue shadow-[0_10px_30px_-8px_rgba(57,117,255,.9)]"><Dumbbell size={22} /></span>
-                      <span className="max-w-[9rem] truncate text-[12px] uppercase tracking-[0.14em] text-ink-2">{currentEx?.name ?? shown.focus}</span>
+                      <span className="line-clamp-2 max-w-[8.5rem] text-center text-[11px] uppercase leading-tight tracking-[0.12em] text-ink-2">{currentEx?.name ?? shown.focus}</span>
                       <span className="num text-[30px] font-semibold leading-tight">{live ? `${liveSets.length}/${liveTotal}` : totalSets}</span>
                       <span className="text-[12px] text-ink-3">sets</span>
                     </div>

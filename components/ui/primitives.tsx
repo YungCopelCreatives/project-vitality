@@ -108,9 +108,9 @@ export function SectionHeading({ title, action, href, sub }: { title: string; ac
   );
 }
 
-export function PageHeader({ title, sub, right, eyebrow }: { title: ReactNode; sub?: string; right?: ReactNode; eyebrow?: ReactNode }) {
+export function PageHeader({ title, sub, right, eyebrow, stack }: { title: ReactNode; sub?: string; right?: ReactNode; eyebrow?: ReactNode; stack?: boolean }) {
   return (
-    <header className="mb-6 flex items-start justify-between gap-4">
+    <header className={cn("mb-6 flex justify-between gap-4", stack ? "flex-col sm:flex-row sm:items-start" : "items-start")}>
       <div>
         {eyebrow}
         <h1 className="text-[34px] font-semibold leading-[1.08] tracking-[-0.025em] lg:text-[40px]">{title}</h1>
